@@ -64,7 +64,7 @@ consulting:
 residents:
   url: https://core-msk-book.pages.dev
 
-# Private MSK Section Scorecard (a sign-in gated Claude page). The home page
+# Private "MSK Administration" page (a sign-in gated Claude page). The home page
 # shows only a link to it; no scorecard data lives on this public site.
 # Leave url empty to hide.
 section_scorecard:
