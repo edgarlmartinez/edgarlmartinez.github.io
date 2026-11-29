@@ -48,24 +48,6 @@ const personLd = {
     </aside>
 
     <div class="main">
-      {site.bio && (
-        <section class="about">
-          <h2>About</h2>
-          <p>{site.bio}</p>
-          {site.interests?.length > 0 && <ul class="interests" aria-label="Focus areas">{site.interests.map((i) => <li>{i}</li>)}</ul>}
-        </section>
-      )}
-
-      {featured.length > 0 && (
-        <section class="selected">
-          <div class="selected-head">
-            <h2>Selected publications</h2>
-            <a href={`${base}/publications/`}>All {peerReviewed} publications →</a>
-          </div>
-          <ol class="pubs pubs-plain">{featured.map((p) => <PubItem p={p} />)}</ol>
-        </section>
-      )}
-
       {site.residents?.url && (
         <section class="feature">
           <div class="feature-head">
@@ -89,6 +71,24 @@ const personLd = {
             <a class="btn btn-primary" href={site.section_scorecard.url} target="_blank" rel="noopener">Open scorecard (sign in) →</a>
           </div>
           <p>The section's workflow and productivity scorecard is private and requires sign-in. Only authorized section members can open it.</p>
+        </section>
+      )}
+
+      {site.bio && (
+        <section class="about">
+          <h2>About</h2>
+          <p>{site.bio}</p>
+          {site.interests?.length > 0 && <ul class="interests" aria-label="Focus areas">{site.interests.map((i) => <li>{i}</li>)}</ul>}
+        </section>
+      )}
+
+      {featured.length > 0 && (
+        <section class="selected">
+          <div class="selected-head">
+            <h2>Selected publications</h2>
+            <a href={`${base}/publications/`}>All {peerReviewed} publications →</a>
+          </div>
+          <ol class="pubs pubs-plain">{featured.map((p) => <PubItem p={p} />)}</ol>
         </section>
       )}
 
