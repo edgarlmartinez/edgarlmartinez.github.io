@@ -1,0 +1,10 @@
+// Sitemap of the public pages search engines should index. Pages marked noindex
+// (moved-page stubs, the consulting preview, 404) are left out.
+import { site as siteData } from '../lib/cv.js';
+
+export function GET({ site }) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const pages = ['/', '/publications/', '/cv/', ...(siteData.consulting?.enabled ? ['/consulting/'] : [])];
+  const urls = pages.map((p) => `  <url><loc>${new URL(base + p, site)}</loc></url>`).join('\n');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, { headers: { 'Content-Type': 'application/xml' } });
+}

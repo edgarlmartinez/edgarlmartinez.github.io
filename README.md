@@ -14,6 +14,9 @@ Pages:
 - `/` home page (bio, current roles, leadership, selected publications, training, mentorship, contact)
 - `/publications/` searchable list of all publications and abstracts
 - `/cv/` the CV in HMS format, print-ready, with a downloadable `cv.pdf`
+- `/ai/`, `/toolkit/`, `/lectures/` short notes pointing to the members-only residents site, where that content now lives
+- `/consulting/` expert consultation page (hidden until `consulting.enabled` is true in `site.yaml`)
+- `404.html`, `sitemap.xml` and `robots.txt` are generated automatically
 
 ## Updating the CV
 

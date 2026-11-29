@@ -10,7 +10,6 @@ export const cv = load('cv.yaml');
 const privatePath = path.join(dataDir, 'private.yaml');
 if (fs.existsSync(privatePath)) cv.private = load('private.yaml');
 export const site = load('site.yaml');
-export const aiProjects = fs.existsSync(path.join(dataDir, 'ai-projects.yaml')) ? (load('ai-projects.yaml')?.projects || []) : [];
 
 // "MM/YYYY" -> sortable number. "Present" sorts last.
 const key = (d) => {
@@ -32,8 +31,6 @@ export const range = (item) => {
   if (!item.end || item.end === item.start) return String(item.start);
   return `${item.start} - ${item.end}`;
 };
-
-export const year = (d) => (d ? String(d).split('/').pop() : '');
 
 export const isCurrent = (item) => String(item?.end || '').toLowerCase() === 'present';
 
@@ -83,5 +80,3 @@ export const levels = [
   ['national', 'National'],
   ['international', 'International'],
 ];
-
-export const cases = fs.existsSync(path.join(dataDir, 'cases.yaml')) ? load('cases.yaml') : { regions: [], cases: [], references: {} };

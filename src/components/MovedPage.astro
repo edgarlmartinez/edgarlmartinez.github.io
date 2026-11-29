@@ -1,0 +1,15 @@
+---
+// Stub left at an old URL whose content now lives on the members-only residents site.
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/cv.js';
+const { title, what, path } = Astro.props;
+const residents = site.residents?.url;
+---
+<Base title={`${title} · ${site.display_name}`} description={`The ${what} moved to the members-only BIDMC residents site.`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <section class="section wrap">
+    <h1>{title}</h1>
+    <p class="prose"><slot /></p>
+    {residents && <div class="btns"><a class="btn btn-primary" href={`${residents}${path}`}>Residents sign in</a></div>}
+  </section>
+</Base>
