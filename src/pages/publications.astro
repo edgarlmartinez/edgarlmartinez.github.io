@@ -3,22 +3,24 @@ import Base from '../layouts/Base.astro';
 import PubItem from '../components/PubItem.astro';
 import { cv, site, allPublications } from '../lib/cv.js';
 
-const pubs = allPublications().map((p, i) => ({ ...p, n: i + 1 }));
+const pubs = allPublications();
+const peerReviewed = (cv.publications?.research_investigations || []).length + (cv.publications?.case_reports || []).length;
 const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
 ---
-<Base title={`Publications · ${site.display_name}`}>
+<Base title={`Publications · ${site.display_name}`} description={`Peer-reviewed publications and scientific presentations of ${site.display_name}, ${site.headline}.`}>
   <section class="section wrap">
     <h1>Publications</h1>
-    <p class="pub-meta">{pubs.length} peer-reviewed publications. ** denotes a mentored trainee.</p>
+    <p class="pub-meta">{peerReviewed} peer-reviewed publications. ** denotes a mentored trainee.</p>
     <div class="filter"><input id="q" type="search" placeholder="Search by title, author, journal or year" aria-label="Search publications" /></div>
     {years.map((y) => (
       <div class="year-block">
-        <div class="year-h">{y}</div>
-        <ol class="pubs" style="list-style:none;padding:0">
+        <h2 class="year-h">{y}</h2>
+        <ol class="pubs pubs-plain">
           {pubs.filter((p) => p.year === y).reverse().map((p) => <PubItem p={p} />)}
         </ol>
       </div>
     ))}
+    <p id="no-results" class="filter-empty" role="status" hidden>No publications match your search.</p>
     <h2 style="margin-top:48px">Abstracts and scientific presentations</h2>
     <ol class="pubs">{(cv.abstracts || []).map((a) => <li class="pub-meta">{a.text}</li>)}</ol>
   </section>
@@ -26,6 +28,7 @@ const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
     const q = document.getElementById('q');
     q.addEventListener('input', () => {
       const v = q.value.trim().toLowerCase();
+      let shown = false;
       document.querySelectorAll('.year-block').forEach((b) => {
         let any = false;
         b.querySelectorAll('li[data-search]').forEach((li) => {
@@ -34,7 +37,9 @@ const years = [...new Set(pubs.map((p) => p.year))].sort((a, b) => b - a);
           any ||= hit;
         });
         b.style.display = any ? '' : 'none';
+        shown ||= any;
       });
+      document.getElementById('no-results').hidden = shown;
     });
   </script>
 </Base>
