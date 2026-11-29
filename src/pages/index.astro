@@ -1,16 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cv, site, newest, isCurrent } from '../lib/cv.js';
+import PubItem from '../components/PubItem.astro';
+import { cv, site, newest, isCurrent, allPublications } from '../lib/cv.js';
+import '../styles/home.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentRoles = newest(cv.faculty_academic_appointments).filter(isCurrent).map((a) => a.title);
 const links = Object.entries(site.links || {}).filter(([k, v]) => v && k !== 'email');
 const linkLabels = { bidmc_profile: 'BIDMC', harvard_catalyst: 'Harvard Catalyst', pubmed: 'PubMed', google_scholar: 'Google Scholar', orcid: 'ORCID', linkedin: 'LinkedIn', x: 'X' };
 
+// Selected publications: entries marked `featured: true` in cv.yaml, newest first.
+const featured = allPublications().filter((p) => p.featured).sort((a, b) => b.year - a.year).slice(0, 5);
+const peerReviewed = (cv.publications?.research_investigations || []).length + (cv.publications?.case_reports || []).length;
 
+// Structured data so search engines show a proper profile for the name.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.display_name,
+  jobTitle: site.headline,
+  url: new URL(`${base}/`, Astro.site).href,
+  ...(site.photo && { image: new URL(`${base}/${site.photo}`, Astro.site).href }),
+  ...(site.links?.email && { email: `mailto:${site.links.email}` }),
+  affiliation: [
+    { '@type': 'Organization', name: 'Beth Israel Deaconess Medical Center' },
+    { '@type': 'Organization', name: 'Harvard Medical School' },
+  ],
+  sameAs: links.map(([, v]) => v),
+};
 
 ---
 <Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(personLd)} />
   <div class="home wrap">
     <aside class="side">
       {site.photo && <img class="side-photo" src={`${base}/${site.photo}`} alt={`Portrait of ${site.display_name}`} width="220" height="220" />}
@@ -27,6 +48,24 @@ const linkLabels = { bidmc_profile: 'BIDMC', harvard_catalyst: 'Harvard Catalyst
     </aside>
 
     <div class="main">
+      {site.bio && (
+        <section class="about">
+          <h2>About</h2>
+          <p>{site.bio}</p>
+          {site.interests?.length > 0 && <ul class="interests" aria-label="Focus areas">{site.interests.map((i) => <li>{i}</li>)}</ul>}
+        </section>
+      )}
+
+      {featured.length > 0 && (
+        <section class="selected">
+          <div class="selected-head">
+            <h2>Selected publications</h2>
+            <a href={`${base}/publications/`}>All {peerReviewed} publications →</a>
+          </div>
+          <ol class="pubs pubs-plain">{featured.map((p) => <PubItem p={p} />)}</ol>
+        </section>
+      )}
+
       {site.residents?.url && (
         <section class="feature">
           <div class="feature-head">

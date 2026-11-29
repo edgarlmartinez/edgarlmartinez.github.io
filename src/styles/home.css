@@ -1,0 +1,9 @@
+/* Home page: About and Selected publications (the sidebar and feature cards are styled in index.astro). */
+.about h2, .selected h2 { font-size: 1.5rem; margin: 0 0 10px; }
+.about p { color: #c9d3de; margin: 0 0 16px; max-width: 760px; }
+.interests { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.interests li { background: var(--accent-soft); color: #9fe3ee; border-radius: 999px; padding: 4px 12px; font-size: .88rem; }
+.selected-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.selected-head a { font-size: .92rem; }
+.selected .pubs-plain { list-style: none; padding: 0; margin: 0; }
+.selected .pubs li { padding: 10px 0; margin: 0; border-top: 1px solid var(--line); }
