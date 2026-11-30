@@ -445,6 +445,14 @@ teaching:
       end: Present
       trainee: "Saubhagya Dhakal, MD, MSK Radiology Fellow, BIDMC (role: research and clinical mentor)"
       outcome: Two presentations accepted at the SSR 2027 Annual Meeting (a Case of the Day and a scientific podium talk).
+    - start: 2025   # check: start date
+      end: 2026
+      trainee: "Michael Orlando, MD, PGY-4 diagnostic radiology resident, BIDMC (role: mentor and co-author)"
+      outcome: "Electronic exhibit \"Imaging Review of Peripheral Nerve Pathologies\", SSR Annual Meeting 2026, Huntington Beach, CA."
+    - start: 2025   # check: start date
+      end: 2026
+      trainee: "Natalie Drew, MD, PGY-3 diagnostic radiology resident, BIDMC (role: mentor and co-author)"
+      outcome: "Electronic exhibit \"When Muscles Tell the Story: Imaging Patterns of Peripheral Neuropathies in Shoulder Pain\", ISS 52nd Annual Meeting 2026, Seoul, Korea."
     - start: 2025   # check: dates of fellowship and junior faculty period
       end: Present
       trainee: "Boris Sokolovski, MD, former MSK Radiology Fellow, now Junior Faculty, BIDMC (role: research mentor during fellowship, then mentor and direct supervisor for his first 6 months as junior faculty)"
@@ -758,6 +766,8 @@ abstracts:
   - text: "Martinez-Salazar EL, Oliveira A, Regmi N, Khubchandani M. Lisfranc Fracture-Dislocation: Comprehensive Review. MSK 2023 Global Musculoskeletal Societies Joint Meeting, London, England."
   - text: "Fielding J, Martinez-Salazar EL, Haqqani F, Oliveira A. Knee Deep in Subchondral Bone Injuries: A Joint Effort. MSK 2023 Global Musculoskeletal Societies Joint Meeting, London, England."
   - text: "Ahn L, Fredette R, Martinez-Salazar EL. Roentgen Key Case Challenge: Ossifying Fibromyxoid Tumor: A Rare Case Involving the Paraspinal Musculature and Spinous Processes. ARRS 2025 Annual Meeting, April 27-May 1, San Diego, CA."
+  - text: "Orlando M**, Martinez-Salazar EL. Imaging Review of Peripheral Nerve Pathologies. Electronic exhibit. Society of Skeletal Radiology (SSR) Annual Meeting, March 7-11, 2026, Huntington Beach, CA."
+  - text: "Drew N**, Martinez-Salazar EL. When Muscles Tell the Story: Imaging Patterns of Peripheral Neuropathies in Shoulder Pain. Electronic exhibit. International Skeletal Society (ISS) 52nd Annual Meeting, October 11-16, 2026, Seoul, Korea."
   # check: co-authors still to be added (shown as "...")
   - text: "Dhakal S**, ..., Martinez-Salazar EL. Intraosseous hemangioma of the rib presenting with spontaneous massive hemothorax. Case of the Day (oral). Society of Skeletal Radiology (SSR) Annual Meeting, April 11, 2027, Charleston, SC. Accepted."
   - text: "Dhakal S**, ..., Martinez-Salazar EL. Value of MRI findings in suspected septic arthritis. Scientific podium presentation. Society of Skeletal Radiology (SSR) Annual Meeting, April 11-14, 2027, Charleston, SC. Accepted."   # check: exact title and date
