@@ -379,8 +379,8 @@ teaching:
   clinical_supervision:
     - start: 06/2022
       end: 06/2023
-      title: PGY-1 radiology residents
-      description: Mentored and evaluated PGY-1 residents as Chief Resident.
+      title: Radiology residents (all training levels)
+      description: Mentored and evaluated radiology residents at all training levels as Chief Resident.
       institution: UMass Chan Medical School-Baystate Medical Center, Springfield, MA
     - start: 08/2024
       end: Present
@@ -422,11 +422,11 @@ teaching:
       outcome: "Wrote and submitted the case report \"Ossifying Fibromyxoid Tumor: A Rare Case Involving the Paraspinal Muscles and Spinous Process\" (published in Skeletal Radiology, 2025)."
     - start: 12/2024
       end: 01/2025
-      trainee: PGY-3 radiology resident, BIDMC
+      trainee: "Ibraheem Shaikh, MD, PGY-3 radiology resident, BIDMC (role: mentor; also mentored on the Lisfranc AI project, below)"
       outcome: "Developed the formal lecture \"A Primer on Soft Tissue Masses\" for junior residents."
     - start: 12/2025   # check: written as 12/2025-Present, for an ISS 2025 submission
       end: Present
-      trainee: PGY-3 diagnostic radiology resident, University of Ottawa / The Ottawa Hospital
+      trainee: "Bahareh Moazen, MD, MPH, PGY-3 diagnostic radiology resident, University of Ottawa / The Ottawa Hospital"
       outcome: Developed and wrote an education exhibit for submission to the ISS 2025 Meeting, Lisbon, Portugal.
     - start: 06/2025
       trainee: First-year resident
